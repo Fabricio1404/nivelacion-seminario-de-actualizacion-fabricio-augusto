@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Nivelación - Abel Rojas</title>
+    <style>
+        body { font-family: sans-serif; padding: 50px; text-align: center; transition: 0.3s; }
+        
+        .estado-0 { background-color: white; color: black; }
+        .estado-1 { background-color: black; color: white; }
+        .estado-2 { background-color: #87CEEB; color: red; }
+
+        input { padding: 10px; width: 250px; margin-bottom: 20px; border-radius: 5px; border: 1px solid #ccc; }
+        button { padding: 10px 20px; cursor: pointer; border-radius: 5px; border: 1px solid #888; }
+    </style>
+</head>
+<body class="estado-0">
+
+    <h2>Trabajo de Nivelación</h2>
+
+    <input type="text" id="miInput" placeholder="Escribí algo y presioná Enter">
+
+    <br>
+
+    <button id="btnColores">Cambiar Colores</button>
+
+    <script>
+        document.getElementById('miInput').onkeyup = function(event) {
+            if (event.key === 'Enter') {
+                alert("Texto ingresado: " + this.value);
+            }
+        };
+
+        let modo = 0; 
+
+        document.getElementById('btnColores').onclick = function() {
+            modo = modo + 1; 
+
+            if (modo > 2) { 
+                modo = 0; 
+            }
+
+            if (modo === 0) {
+                document.body.className = 'estado-0';
+            } else if (modo === 1) {
+                document.body.className = 'estado-1';
+            } else if (modo === 2) {
+                document.body.className = 'estado-2';
+            }
+        };
+    </script>
+
+</body>
+</html>
